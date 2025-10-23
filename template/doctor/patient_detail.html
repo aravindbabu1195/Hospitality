@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Patient Detail{% endblock %}
+{% block content %}
+<br/><br/><br/>
+<div class="container py-4">
+  <h2 class="mb-3">Patient Detail</h2>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">Patient Information</div>
+    <div class="card-body">
+      <p><strong>Name:</strong> {{ patient.user.get_full_name|default:patient.user.username }}</p>
+      <p><strong>Phone:</strong> {{ patient.phone|default:'-' }}</p>
+      <p><strong>Address:</strong> {{ patient.address|default:'-' }}</p>
+      <p><strong>Date of Birth:</strong> {{ patient.date_of_birth|date:'Y-m-d'|default:'-' }}</p>
+      <p><strong>Insurance Number:</strong> {{ patient.insurance_number|default:'Not set' }}</p>
+    </div>
+  </div>
+
+  <!-- Add Medical Record Form -->
+  {% if can_add %}
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-success text-white">Add Medical Record</div>
+    <div class="card-body">
+      <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        <div class="mb-3">
+          <label for="diagnosis" class="form-label">Diagnosis</label>
+          <input type="text" class="form-control" id="diagnosis" name="diagnosis" required />
+        </div>
+        <div class="mb-3">
+          <label for="allergies" class="form-label">Allergies</label>
+          <textarea class="form-control" id="allergies" name="allergies" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="medications" class="form-label">Medications</label>
+          <textarea class="form-control" id="medications" name="medications" rows="3"></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="notes" class="form-label">Notes</label>
+          <textarea class="form-control" id="notes" name="notes" rows="4"></textarea>
+        </div>
+        <div class="mb-3">
+          <label for="attachment" class="form-label">Attachment (optional)</label>
+          <input type="file" class="form-control" id="attachment" name="attachment" />
+        </div>
+        <button type="submit" class="btn btn-success">Add Record</button>
+      </form>
+    </div>
+  </div>
+  {% else %}
+    <div class="alert alert-info">You can add medical records after accepting an appointment with this patient.</div>
+  {% endif %}
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-secondary text-white">Medical Records</div>
+    <div class="card-body">
+      {% if records %}
+        <ul class="list-group">
+          {% for r in records %}
+            <li class="list-group-item">
+              <strong>{{ r.created_at|date:'Y-m-d H:i' }}</strong>: {{ r.diagnosis }}<br/>
+              <em>Allergies:</em> {{ r.allergies|default:'-' }}<br/>
+              <em>Medications:</em> {{ r.medications|default:'-' }}<br/>
+              <em>Notes:</em> {{ r.notes|default:'-' }}
+              {% if r.attachment %}
+                <br/>
+                <a href="{{ r.attachment.url }}" target="_blank">Attachment</a>
+              {% endif %}
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="text-muted mb-0">No medical records available.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-info text-white">Prescriptions</div>
+    <div class="card-body p-0">
+      <table class="table mb-0">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Medication</th>
+            <th>Instructions</th>
+            <th class="text-end">Amount (₹)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in prescriptions %}
+          <tr>
+            <td>{{ p.created_at|date:'Y-m-d H:i' }}</td>
+            <td>{{ p.medication }}</td>
+            <td>{{ p.instructions }}</td>
+            <td class="text-end">{{ p.amount }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="4" class="text-center py-3">No prescriptions available.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

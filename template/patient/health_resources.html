@@ -1,0 +1,321 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Health Resources - E-Hospitality{% endblock %}
+
+{% block extra_css %}
+<style>
+    .resource-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        margin-bottom: 30px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    
+    .resource-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+    }
+    
+    .resource-card .card-img-top {
+        height: 200px;
+        object-fit: cover;
+    }
+    
+    .resource-card .card-body {
+        padding: 25px;
+    }
+    
+    .resource-card .card-title {
+        font-weight: 700;
+        margin-bottom: 15px;
+        color: #333;
+    }
+    
+    .resource-card .card-text {
+        color: #666;
+        margin-bottom: 20px;
+    }
+    
+    .resource-tag {
+        display: inline-block;
+        padding: 5px 15px;
+        border-radius: 20px;
+        font-size: 0.8rem;
+        margin-right: 5px;
+        margin-bottom: 5px;
+        background: rgba(102, 126, 234, 0.1);
+        color: #667eea;
+    }
+    
+    .resource-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 80px 0;
+        margin-bottom: 50px;
+        color: white;
+    }
+    
+    .search-box {
+        background: white;
+        border-radius: 30px;
+        padding: 10px 20px;
+        box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+    }
+    
+    .search-box input {
+        border: none;
+        width: 80%;
+        padding: 10px;
+        outline: none;
+    }
+    
+    .search-box button {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border: none;
+        border-radius: 30px;
+        padding: 10px 25px;
+        color: white;
+    }
+    
+    .category-filter {
+        margin-bottom: 30px;
+    }
+    
+    .category-btn {
+        padding: 10px 20px;
+        margin: 5px;
+        border-radius: 30px;
+        background: white;
+        color: #333;
+        border: 1px solid #ddd;
+        transition: all 0.3s ease;
+    }
+    
+    .category-btn:hover, .category-btn.active {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        border-color: transparent;
+    }
+    
+    .featured-resource {
+        background: rgba(102, 126, 234, 0.05);
+        border-left: 4px solid #667eea;
+        padding: 20px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+    }
+    
+    .resource-icon {
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+        color: #667eea;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<!-- Header Section -->
+<section class="resource-header">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8"><br/><br/><br/>
+                <h1 class="mb-4">Health Resources</h1>
+                <p class="lead">Access trusted health information, educational materials, and wellness resources to help you make informed decisions about your health.</p>
+            </div>
+        </div>
+        
+        <!-- Search Box -->
+        <div class="row mt-4">
+            <div class="col-md-8">
+                <div class="search-box d-flex align-items-center">
+                    <input type="text" placeholder="Search health topics...">
+                    <button class="ml-auto"><i class="fas fa-search"></i> Search</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Main Content -->
+<section class="container mb-5">
+    <!-- Category Filters -->
+    <div class="category-filter text-center">
+        <button class="category-btn active">All</button>
+        <button class="category-btn">Diseases & Conditions</button>
+        <button class="category-btn">Nutrition</button>
+        <button class="category-btn">Mental Health</button>
+        <button class="category-btn">Fitness</button>
+        <button class="category-btn">Preventive Care</button>
+    </div>
+    
+    <!-- Featured Resource -->
+    <div class="featured-resource">
+        <div class="row">
+            <div class="col-md-2 text-center">
+                <div class="resource-icon">
+                    <i class="fas fa-star"></i>
+                </div>
+            </div>
+            <div class="col-md-10">
+                <h3>COVID-19 Information Center</h3>
+                <p>Get the latest updates, prevention tips, vaccination information, and resources related to COVID-19.</p>
+                <a href="#" class="btn btn-primary">Learn More</a>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Resources Grid -->
+    <div class="row">
+        <!-- Resource Card 1 -->
+        <div class="col-md-4">
+            <div class="card resource-card">
+                <img src="{% static 'images/image_1.jpg' %}" class="card-img-top" alt="Healthy Eating">
+                <div class="card-body">
+                    <span class="resource-tag">Nutrition</span>
+                    <h5 class="card-title">Healthy Eating Guidelines</h5>
+                    <p class="card-text">Learn about balanced diets, portion control, and nutritional requirements for optimal health.</p>
+                    <a href="#" class="btn btn-outline-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resource Card 2 -->
+        <div class="col-md-4">
+            <div class="card resource-card">
+                <img src="{% static 'images/image_2.jpg' %}" class="card-img-top" alt="Mental Health">
+                <div class="card-body">
+                    <span class="resource-tag">Mental Health</span>
+                    <h5 class="card-title">Stress Management Techniques</h5>
+                    <p class="card-text">Discover effective strategies to manage stress, anxiety, and improve your mental wellbeing.</p>
+                    <a href="#" class="btn btn-outline-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resource Card 3 -->
+        <div class="col-md-4">
+            <div class="card resource-card">
+                <img src="{% static 'images/image_3.jpg' %}" class="card-img-top" alt="Exercise">
+                <div class="card-body">
+                    <span class="resource-tag">Fitness</span>
+                    <h5 class="card-title">Exercise for Every Age</h5>
+                    <p class="card-text">Age-appropriate exercise recommendations to keep you active and healthy throughout life.</p>
+                    <a href="#" class="btn btn-outline-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resource Card 4 -->
+        <div class="col-md-4">
+            <div class="card resource-card">
+                <img src="{% static 'images/image_4.jpg' %}" class="card-img-top" alt="Heart Health">
+                <div class="card-body">
+                    <span class="resource-tag">Diseases & Conditions</span>
+                    <h5 class="card-title">Heart Health Essentials</h5>
+                    <p class="card-text">Understanding cardiovascular health, risk factors, and prevention strategies.</p>
+                    <a href="#" class="btn btn-outline-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resource Card 5 -->
+        <div class="col-md-4">
+            <div class="card resource-card">
+                <img src="{% static 'images/image_5.jpg' %}" class="card-img-top" alt="Preventive Care">
+                <div class="card-body">
+                    <span class="resource-tag">Preventive Care</span>
+                    <h5 class="card-title">Screening & Checkups Guide</h5>
+                    <p class="card-text">Recommended health screenings and checkups by age and risk factors.</p>
+                    <a href="#" class="btn btn-outline-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Resource Card 6 -->
+        <div class="col-md-4">
+            <div class="card resource-card">
+                <img src="{% static 'images/image_6.jpg' %}" class="card-img-top" alt="Sleep Health">
+                <div class="card-body">
+                    <span class="resource-tag">Wellness</span>
+                    <h5 class="card-title">Better Sleep Habits</h5>
+                    <p class="card-text">Tips and strategies for improving sleep quality and establishing healthy sleep routines.</p>
+                    <a href="#" class="btn btn-outline-primary">Read More</a>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Health Tools Section -->
+    <h3 class="mt-5 mb-4">Health Tools & Calculators</h3>
+    <div class="row">
+        <div class="col-md-3">
+            <div class="card text-center p-4">
+                <i class="fas fa-weight fa-3x mb-3 text-primary"></i>
+                <h5>BMI Calculator</h5>
+                <p class="small">Check your body mass index</p>
+                <a href="#" class="btn btn-sm btn-outline-primary">Use Tool</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4">
+                <i class="fas fa-heartbeat fa-3x mb-3 text-primary"></i>
+                <h5>Heart Risk Assessment</h5>
+                <p class="small">Evaluate your heart disease risk</p>
+                <a href="#" class="btn btn-sm btn-outline-primary">Use Tool</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4">
+                <i class="fas fa-pills fa-3x mb-3 text-primary"></i>
+                <h5>Medication Reminder</h5>
+                <p class="small">Set up medication alerts</p>
+                <a href="#" class="btn btn-sm btn-outline-primary">Use Tool</a>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card text-center p-4">
+                <i class="fas fa-utensils fa-3x mb-3 text-primary"></i>
+                <h5>Calorie Counter</h5>
+                <p class="small">Track your daily calories</p>
+                <a href="#" class="btn btn-sm btn-outline-primary">Use Tool</a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    // Category filter functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const categoryButtons = document.querySelectorAll('.category-btn');
+        
+        categoryButtons.forEach(button => {
+            button.addEventListener('click', function() {
+                // Remove active class from all buttons
+                categoryButtons.forEach(btn => btn.classList.remove('active'));
+                
+                // Add active class to clicked button
+                this.classList.add('active');
+                
+                // Here you would typically filter the resources
+                // For now we'll just show a message
+                console.log('Filtering by: ' + this.textContent.trim());
+            });
+        });
+        
+        // Search functionality
+        const searchButton = document.querySelector('.search-box button');
+        const searchInput = document.querySelector('.search-box input');
+        
+        searchButton.addEventListener('click', function() {
+            const searchTerm = searchInput.value.trim();
+            if (searchTerm) {
+                console.log('Searching for: ' + searchTerm);
+                // Implement search functionality here
+            }
+        });
+    });
+</script>
+{% endblock %}

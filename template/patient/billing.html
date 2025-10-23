@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block title %}Billing & Payments{% endblock %}
+{% block content %}
+<br/><br/><br/><br/>
+<div class="container py-4">
+  <h2 class="mb-3">Billing & Payments</h2>
+
+  <div class="card shadow-sm mb-4">
+    <div class="card-header bg-primary text-white">Prescription Charges</div>
+    <div class="card-body p-0">
+      <table class="table mb-0">
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Medication</th>
+            <th>Instructions</th>
+            <th class="text-end">Amount (₹)</th>
+            <th class="text-end">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for p in prescriptions %}
+          <tr>
+            <td>{{ p.created_at|date:'Y-m-d H:i' }}</td>
+            <td>{{ p.medication }}</td>
+            <td>{{ p.instructions }}</td>
+            <td class="text-end">{{ p.amount }}</td>
+            <td class="text-end">
+              {% if not paid %}
+              <form method="post" action="{% url 'patient:cancel_prescription' p.id %}" onsubmit="return confirm('Cancel this prescription?');" class="d-inline">
+                {% csrf_token %}
+                <button class="btn btn-sm btn-outline-danger">Cancel</button>
+              </form>
+              {% else %}
+                <span class="text-muted">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5" class="text-center py-3">No prescriptions available.</td></tr>
+          {% endfor %}
+        </tbody>
+        <tfoot>
+          <tr>
+            <th colspan="3" class="text-end">Total</th>
+            <th class="text-end">₹ {{ total }}</th>
+            <th class="text-end">
+              {% if paid %}
+                <span class="badge bg-success">Paid</span>
+              {% elif total > 0 %}
+                <span class="badge bg-warning text-dark">Pending</span>
+              {% else %}
+                <span class="badge bg-secondary">No Charges</span>
+              {% endif %}
+            </th>
+          </tr>
+        </tfoot>
+      </table>
+    </div>
+  </div>
+
+  <div class="card shadow-sm">
+    <div class="card-header bg-success text-white">Payment</div>
+    <div class="card-body">
+      {% if paid and total == 0 %}
+        <div class="alert alert-success">Payment successful.Collect medicine from pharmacy , Reference: <strong>{{ payment.reference }}</strong></div>
+      {% elif total > 0 %}
+        <p class="mb-2">Proceed to pay securely for your prescriptions.</p>
+        <form method="post">
+          {% csrf_token %}
+          <button class="btn btn-success">Pay Now (₹ {{ total }})</button>
+        </form>
+        <small class="text-muted d-block mt-2">Demo gateway: this will mark payment as paid for testing.</small>
+      {% else %}
+        <div class="alert alert-info mb-0">No charges to pay at this time.</div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}
+

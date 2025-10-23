@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block title %}My Appointments{% endblock %}
+{% block content %}
+<br/><br/><br/><br/>
+    <h2>My Appointments</h2>
+    <table class="table">
+        <thead>
+            <tr><th>Date/Time</th><th>Doctor</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.scheduled_for }}</td>
+                <td>{{ a.doctor.user.get_full_name|default:a.doctor.user.username }}</td>
+                <td>{{ a.reason }}</td>
+                <td>
+                    {% if a.cancelled %}
+                        <span class="badge text-bg-secondary">Cancelled</span>
+                    {% elif a.completed %}
+                        <span class="badge text-bg-success">Completed</span>
+                    {% elif a.accepted %}
+                        <span class="badge text-bg-info">Accepted</span>
+                    {% else %}
+                        <span class="badge text-bg-primary">Scheduled</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if not a.completed and not a.cancelled %}
+                        <a class="btn btn-sm btn-outline-secondary" href="/patient/appointments/{{ a.id }}/reschedule/">Reschedule</a>
+                        <form method="post" action="/patient/appointments/{{ a.id }}/cancel/" style="display:inline;">
+                            {% csrf_token %}
+                            <button class="btn btn-sm btn-outline-danger">Cancel</button>
+                        </form>
+                    {% else %}
+                        -
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No appointments yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a class="btn btn-primary" href="/patient/book/">Book another</a>
+
+{% endblock %}
+

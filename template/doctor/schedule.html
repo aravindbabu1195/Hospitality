@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}Schedule{% endblock %}
+{% block content %}
+
+<br/><br/><br/><br/>
+    <h2>My Schedule</h2>
+    <table class="table">
+        <thead>
+            <tr><th>Date/Time</th><th>Patient</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            {% for a in appointments %}
+            <tr>
+                <td>{{ a.scheduled_for }}</td>
+                <td>{{ a.patient.user.get_full_name|default:a.patient.user.username }}</td>
+                <td>{{ a.reason }}</td>
+                <td>
+                    {% if a.cancelled %}
+                        <span class="badge text-bg-secondary">Cancelled</span>
+                    {% elif a.completed %}
+                        <span class="badge text-bg-success">Completed</span>
+                    {% elif a.accepted %}
+                        <span class="badge text-bg-info">Accepted</span>
+                    {% else %}
+                        <span class="badge text-bg-primary">Scheduled</span>
+                    {% endif %}
+                </td>
+                <td>
+                    <form method="post" action="/doctor/appointments/{{ a.id }}/accept/" style="display:inline;">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-outline-info" {% if a.accepted or a.cancelled or a.completed %}disabled{% endif %}>Accept</button>
+                    </form>
+                    <form method="post" action="/doctor/appointments/{{ a.id }}/complete/" style="display:inline;">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-success" {% if a.completed %}disabled{% endif %}>Complete</button>
+                    </form>
+                    <form method="post" action="/doctor/appointments/{{ a.id }}/cancel/" style="display:inline;">
+                        {% csrf_token %}
+                        <button class="btn btn-sm btn-outline-danger" {% if a.cancelled %}disabled{% endif %}>Cancel</button>
+                    </form>
+                    {% if a.accepted and not a.cancelled and not a.completed %}
+                    <a class="btn btn-sm btn-primary" href="/doctor/patients/{{ a.patient.id }}/">Add medical record</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No appointments yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    <a class="btn btn-link" href="/doctor/dashboard/">Back to dashboard</a>
+{% endblock %}
+

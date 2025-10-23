@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <!-- Background elements -->
+  <rect x="0" y="0" width="400" height="500" fill="#f0f8ff" opacity="0.6"/>
+  <circle cx="200" cy="100" r="80" fill="#e6f7ff" opacity="0.7"/>
+  
+  <!-- Doctor figure -->
+  <circle cx="200" cy="150" r="50" fill="#28a745"/>
+  <rect x="190" y="200" width="20" height="80" fill="#28a745"/>
+  <rect x="170" y="220" width="20" height="60" fill="#28a745" transform="rotate(30 170 220)"/>
+  <rect x="210" y="220" width="20" height="60" fill="#28a745" transform="rotate(-30 210 220)"/>
+  
+  <!-- Doctor coat -->
+  <path d="M 160,180 L 240,180 L 250,300 L 230,300 L 220,240 L 180,240 L 170,300 L 150,300 Z" fill="#ffffff" stroke="#28a745" stroke-width="2"/>
+  
+  <!-- Stethoscope -->
+  <path d="M 180,190 C 160,210 150,230 160,250 C 170,270 190,260 200,240" stroke="#007bff" stroke-width="4" fill="none"/>
+  <circle cx="160" cy="250" r="10" fill="#007bff"/>
+  
+  <!-- Doctor head details -->
+  <circle cx="200" cy="150" r="35" fill="#ffffff" stroke="#28a745" stroke-width="2"/>
+  <circle cx="185" cy="140" r="5" fill="#000000"/>
+  <circle cx="215" cy="140" r="5" fill="#000000"/>
+  <path d="M 185,165 Q 200,180 215,165" stroke="#000000" stroke-width="2" fill="none"/>
+  
+  <!-- Medical symbols -->
+  <rect x="100" y="320" width="40" height="40" fill="#007bff" rx="5" ry="5"/>
+  <rect x="110" y="310" width="20" height="60" fill="#007bff" rx="5" ry="5"/>
+  
+  <rect x="260" y="320" width="40" height="40" fill="#dc3545" rx="5" ry="5"/>
+  <rect x="270" y="310" width="20" height="60" fill="#dc3545" rx="5" ry="5"/>
+  
+  <!-- Hospital building in background -->
+  <rect x="120" y="380" width="160" height="100" fill="#ffffff" stroke="#007bff" stroke-width="2"/>
+  <rect x="190" y="430" width="20" height="50" fill="#007bff"/>
+  <rect x="150" y="400" width="20" height="20" fill="#e6f7ff" stroke="#007bff" stroke-width="1"/>
+  <rect x="230" y="400" width="20" height="20" fill="#e6f7ff" stroke="#007bff" stroke-width="1"/>
+  
+  <!-- Medical icons -->
+  <circle cx="80" cy="80" r="15" fill="#dc3545"/>
+  <rect x="75" y="65" width="10" height="30" fill="#ffffff"/>
+  <rect x="65" y="75" width="30" height="10" fill="#ffffff"/>
+  
+  <circle cx="320" cy="80" r="15" fill="#dc3545"/>
+  <rect x="315" y="65" width="10" height="30" fill="#ffffff"/>
+  <rect x="305" y="75" width="30" height="10" fill="#ffffff"/>
+  
+  <!-- Decorative elements -->
+  <circle cx="50" cy="50" r="10" fill="#007bff" opacity="0.5"/>
+  <circle cx="350" cy="50" r="10" fill="#007bff" opacity="0.5"/>
+  <circle cx="50" cy="450" r="10" fill="#007bff" opacity="0.5"/>
+  <circle cx="350" cy="450" r="10" fill="#007bff" opacity="0.5"/>
+</svg>

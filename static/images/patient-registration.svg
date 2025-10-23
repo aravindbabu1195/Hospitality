@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500" viewBox="0 0 400 500">
+  <!-- Background elements -->
+  <rect x="0" y="0" width="400" height="500" fill="#f8f9fa" opacity="0.6"/>
+  <circle cx="200" cy="100" r="80" fill="#e6f7ff" opacity="0.7"/>
+  
+  <!-- Hospital building -->
+  <rect x="120" y="180" width="160" height="200" fill="#ffffff" stroke="#007bff" stroke-width="3"/>
+  <rect x="170" y="280" width="60" height="100" fill="#ffffff" stroke="#007bff" stroke-width="2"/>
+  <rect x="190" y="330" width="20" height="50" fill="#007bff"/>
+  
+  <!-- Hospital cross -->
+  <rect x="180" y="120" width="40" height="100" fill="#007bff" rx="5" ry="5"/>
+  <rect x="150" y="150" width="100" height="40" fill="#007bff" rx="5" ry="5"/>
+  
+  <!-- Patient figure -->
+  <circle cx="80" cy="350" r="30" fill="#007bff"/>
+  <rect x="70" y="380" width="20" height="60" fill="#007bff"/>
+  <rect x="50" y="400" width="20" height="40" fill="#007bff" transform="rotate(30 50 400)"/>
+  <rect x="90" y="400" width="20" height="40" fill="#007bff" transform="rotate(-30 90 400)"/>
+  
+  <!-- Doctor figure -->
+  <circle cx="320" cy="350" r="30" fill="#28a745"/>
+  <rect x="310" y="380" width="20" height="60" fill="#28a745"/>
+  <rect x="290" y="400" width="20" height="40" fill="#28a745" transform="rotate(30 290 400)"/>
+  <rect x="330" y="400" width="20" height="40" fill="#28a745" transform="rotate(-30 330 400)"/>
+  <rect x="300" y="320" width="40" height="10" fill="#28a745"/>
+  
+  <!-- Medical icons -->
+  <circle cx="100" cy="200" r="15" fill="#dc3545"/>
+  <rect x="95" y="185" width="10" height="30" fill="#ffffff"/>
+  <rect x="85" y="195" width="30" height="10" fill="#ffffff"/>
+  
+  <circle cx="300" cy="200" r="15" fill="#dc3545"/>
+  <rect x="295" y="185" width="10" height="30" fill="#ffffff"/>
+  <rect x="285" y="195" width="30" height="10" fill="#ffffff"/>
+  
+  <!-- Decorative elements -->
+  <circle cx="50" cy="50" r="10" fill="#007bff" opacity="0.5"/>
+  <circle cx="350" cy="50" r="10" fill="#007bff" opacity="0.5"/>
+  <circle cx="50" cy="450" r="10" fill="#007bff" opacity="0.5"/>
+  <circle cx="350" cy="450" r="10" fill="#007bff" opacity="0.5"/>
+  
+  <!-- Heartbeat line -->
+  <path d="M 20,150 L 40,150 L 50,120 L 60,180 L 70,150 L 380,150" stroke="#dc3545" stroke-width="3" fill="none"/>
+</svg>

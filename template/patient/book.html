@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<br/><br/><br/><br/>
+    <h2 class="mb-4">Book an Appointment</h2>
+    {% if no_doctors %}
+    <div class="alert alert-warning">
+        <h4>No Doctors Available</h4>
+        <p>There are currently no doctors registered in the system. Please contact the administrator.</p>
+        <a href="/accounts/dashboard/" class="btn btn-primary">Back to Dashboard</a>
+    </div>
+    {% else %}
+    <form method="post">
+        {% csrf_token %}
+        <div class="row g-2 mb-3">
+            <div class="col-md-6">
+                <label class="form-label">Doctor</label>
+                <select id="doctorSelect" name="doctor" class="form-select" required>
+                    {% for d in doctors %}
+                    <option value="{{ d.id }}" data-facility="{{ d.facility.name|default:'' }}" data-department="{{ d.department.name|default:'' }}" data-resource="{{ d.resource.name|default:'' }}">
+                        Dr. {{ d.user.get_full_name|default:d.user.username }} - {{ d.specialization }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Facility / Department / Resource</label>
+                <div class="form-control" style="height:auto;">
+                    <span id="previewFacility"></span>
+                    <span id="previewDepartment"></span>
+                    <span id="previewResource"></span>
+                </div>
+            </div>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">When</label>
+            <input type="datetime-local" name="when" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Reason</label>
+            <input type="text" name="reason" class="form-control">
+        </div>
+        <button class="btn btn-primary">Book</button>
+    </form>
+
+    {% endif %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+  function updatePreview(){
+    const sel = document.getElementById('doctorSelect');
+    const opt = sel.options[sel.selectedIndex];
+    const f = opt.getAttribute('data-facility') || '';
+    const d = opt.getAttribute('data-department') || '';
+    const r = opt.getAttribute('data-resource') || '';
+    document.getElementById('previewFacility').textContent = f || '(No facility)';
+    document.getElementById('previewDepartment').textContent = d ? ' / ' + d : '';
+    document.getElementById('previewResource').textContent = r ? ' / ' + r : '';
+  }
+  document.addEventListener('DOMContentLoaded', function(){
+    const sel = document.getElementById('doctorSelect');
+    if(sel){ sel.addEventListener('change', updatePreview); updatePreview(); }
+  });
+</script>
+{% endblock %}
+

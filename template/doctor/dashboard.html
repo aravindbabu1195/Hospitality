@@ -1,0 +1,338 @@
+{% extends 'base.html' %}
+{% block title %}Doctor Dashboard - E-Hospitality{% endblock %}
+{% block content %}
+{% load static %}
+
+<!-- Hero Section -->
+<section class="home-slider owl-carousel">
+    <div class="slider-item" style="background-image: url('{% static 'images/bg_1.jpg' %}');">
+        <div class="overlay"></div>
+        <div class="container">
+          <div class="row slider-text align-items-center" data-scrollax-parent="true">
+            <div class="col-md-6 col-sm-12 ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                    <h1 class="mb-4" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Welcome to Your Medical Dashboard</h1>
+                    <p class="mb-4" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Manage your patients, appointments, and medical records with our advanced healthcare management system.</p>
+                    <p data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
+                        <a href="/doctor/schedule/" class="btn btn-primary px-4 py-3">View Schedule</a>
+                        <a href="/doctor/patients/" class="btn btn-outline-light px-4 py-3 ml-2">Manage Patients</a>
+                    </p>
+                </div>
+            <div class="col-md-6 col-sm-12 ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                <div class="text-center">
+                    {% if user_profile and user_profile.profile_image %}
+                        <img src="{{ user_profile.profile_image.url }}" alt="Dr. {{ user_profile.user.get_full_name|default:user_profile.user.username }}" class="rounded-circle mb-3" style="width: 200px; height: 200px; object-fit: cover; border: 5px solid white; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                    {% else %}
+                        <div class="rounded-circle mb-3 mx-auto d-flex align-items-center justify-content-center" style="width: 200px; height: 200px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; font-size: 4rem; box-shadow: 0 10px 30px rgba(0,0,0,0.3);">
+                            <i class="fas fa-user-md"></i>
+                        </div>
+                    {% endif %}
+                    {% if user_profile %}
+                        <h3 class="text-white">Dr. {{ user_profile.user.get_full_name|default:user_profile.user.username }}</h3>
+                        <p class="text-white">{{ user_profile.specialization }}</p>
+                    {% else %}
+                        <h3 class="text-white">Dr. {{ request.user.get_full_name|default:request.user.username }}</h3>
+                        <p class="text-white">Medical Professional</p>
+                    {% endif %}
+                </div>
+            </div>
+          </div>
+        </div>
+      </div>
+</section>
+
+<!-- Dashboard Stats -->
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5 pb-5">
+            <div class="col-md-7 text-center heading-section ftco-animate">
+                <h2 class="mb-3">Today's Overview</h2>
+                <p>Monitor your daily appointments and patient care activities.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="badge-today">{{ today_count }}</div>
+                    <div class="stats-label">Pending Today</div>
+                    <i class="fas fa-clock fa-2x mt-3"></i>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="badge-accepted">{{ accepted_count }}</div>
+                    <div class="stats-label">Accepted Today</div>
+                    <i class="fas fa-check-circle fa-2x mt-3"></i>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="badge-completed">{{ completed_count }}</div>
+                    <div class="stats-label">Completed Today</div>
+                    <i class="fas fa-check-double fa-2x mt-3"></i>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="badge-cancelled">{{ cancelled_count }}</div>
+                    <div class="stats-label">Cancelled Today</div>
+                    <i class="fas fa-times-circle fa-2x mt-3"></i>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="badge-patients">{{ patients_count }}</div>
+                    <div class="stats-label">Total Patients</div>
+                    <i class="fas fa-users fa-2x mt-3"></i>
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-4 col-sm-6 mb-4">
+                <div class="stats-card text-center">
+                    <div class="stats-number" id="badge-rx">{{ rx_count }}</div>
+                    <div class="stats-label">Prescriptions</div>
+                    <i class="fas fa-prescription-bottle-alt fa-2x mt-3"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row justify-content-center mb-5 pb-5">
+            <div class="col-md-7 text-center heading-section ftco-animate">
+                <h2 class="mb-3">Quick Actions</h2>
+                <p>Access your most important medical management features.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-calendar-alt fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Today's Schedule</h5>
+                        <p class="card-text">View and manage your appointments for today.</p>
+                        <a href="/doctor/schedule/" class="btn btn-primary btn-block">View Schedule</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-users fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">Patient Management</h5>
+                        <p class="card-text">Access patient records and medical history.</p>
+                        <a href="/doctor/patients/" class="btn btn-success btn-block">Manage Patients</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-prescription-bottle-alt fa-3x text-info"></i>
+                        </div>
+                        <h5 class="card-title">E-Prescriptions</h5>
+                        <p class="card-text">Create and manage electronic prescriptions.</p>
+                        <a href="/doctor/prescriptions/" class="btn btn-info btn-block">Create Prescription</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Activity -->
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5 pb-5">
+            <div class="col-md-7 text-center heading-section ftco-animate">
+                <h2 class="mb-3">Recent Activity</h2>
+                <p>Stay updated with your latest medical activities and patient interactions.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-history"></i> Activity Timeline</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-primary"></div>
+                                <div class="timeline-content">
+                                    <h6>Welcome to E-Hospitality!</h6>
+                                    <p class="text-muted">Your doctor account has been activated successfully.</p>
+                                    <small class="text-muted">Just now</small>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-success"></div>
+                                <div class="timeline-content">
+                                    <h6>Profile Setup Complete</h6>
+                                    <p class="text-muted">Your medical profile has been configured.</p>
+                                    <small class="text-muted">Just now</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Protocols -->
+<section class="ftco-section bg-danger text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 mx-auto text-center">
+                <h3><i class="fas fa-exclamation-triangle"></i> Emergency Protocols</h3>
+                <p class="mb-4">For medical emergencies, follow established protocols and contact emergency services</p>
+                <a href="tel:+15551234567" class="btn btn-light btn-lg">
+                    <i class="fas fa-phone"></i> Emergency Line: +1 (555) 123-4567
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+    
+    .timeline-item {
+        position: relative;
+        margin-bottom: 30px;
+    }
+    
+    .timeline-marker {
+        position: absolute;
+        left: -35px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+    
+    .timeline-content {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 3px solid #007bff;
+    }
+    
+    .card {
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+    
+    .btn-block {
+        width: 100%;
+    }
+    
+    .stats-card {
+        animation: pulse-glow 2s infinite;
+    }
+    
+    @keyframes pulse-glow {
+        0% { box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }
+        50% { box-shadow: 0 10px 25px rgba(102, 126, 234, 0.5); }
+        100% { box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3); }
+    }
+</style>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    $(document).ready(function() {
+        // Animate stats cards on load
+        $('.stats-card').each(function(index) {
+            $(this).css('animation-delay', (index * 0.1) + 's');
+            $(this).addClass('fade-in');
+        });
+        
+        // Animate cards on scroll
+        $(window).scroll(function() {
+            $('.card').each(function() {
+                var elementTop = $(this).offset().top;
+                var elementBottom = elementTop + $(this).outerHeight();
+                var viewportTop = $(window).scrollTop();
+                var viewportBottom = viewportTop + $(window).height();
+                
+                if (elementBottom > viewportTop && elementTop < viewportBottom) {
+                    $(this).addClass('fade-in');
+                }
+            });
+        });
+        
+        // Refresh doctor stats
+        async function refreshStats(){
+            try{
+                const res = await fetch('/doctor/stats/', {headers: {'X-Requested-With':'XMLHttpRequest'}});
+                if(!res.ok) return;
+                const data = await res.json();
+                
+                // Animate number changes
+                animateNumberChange('badge-today', data.today_count);
+                animateNumberChange('badge-accepted', data.accepted_count);
+                animateNumberChange('badge-completed', data.completed_count);
+                animateNumberChange('badge-cancelled', data.cancelled_count);
+                animateNumberChange('badge-patients', data.patients_count);
+                animateNumberChange('badge-rx', data.rx_count);
+                
+            }catch(e){
+                console.log('Error refreshing stats:', e);
+            }
+        }
+        
+        // Animate number changes
+        function animateNumberChange(elementId, newValue) {
+            const element = document.getElementById(elementId);
+            const currentValue = parseInt(element.textContent) || 0;
+            
+            if (currentValue !== newValue) {
+                element.style.transform = 'scale(1.2)';
+                element.style.color = '#ff4757';
+                
+                setTimeout(() => {
+                    element.textContent = newValue;
+                    element.style.transform = 'scale(1)';
+                    element.style.color = '';
+                }, 200);
+            }
+        }
+        
+        // Set up auto-refresh
+        setInterval(refreshStats, 15000);
+        document.addEventListener('visibilitychange', ()=>{ 
+            if(!document.hidden){ 
+                refreshStats(); 
+            } 
+        });
+        
+        // Override global refresh function
+        window.refreshNotifications = refreshStats;
+    });
+</script>
+{% endblock %}
+

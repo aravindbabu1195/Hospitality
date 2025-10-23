@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% block title %}Departments{% endblock %}
+{% block content %}
+<br/><br/><br/><br/>
+<h2>Departments</h2>
+<form method="post" class="row g-2 mb-3">
+  {% csrf_token %}
+  <div class="col-md-4">
+    <select class="form-select" name="facility" required>
+      <option value="" disabled selected>Select Facility</option>
+      {% for f in facilities %}
+      <option value="{{ f.id }}">{{ f.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-md-4"><input class="form-control" name="name" placeholder="Department name" required></div>
+  <div class="col-md-2"><button class="btn btn-primary w-100">Add</button></div>
+ </form>
+ <table class="table">
+   <thead><tr><th>Department</th><th>Facility</th><th>Actions</th></tr></thead>
+   <tbody>
+     {% for d in items %}
+     <tr>
+        <td>{{ d.name }}</td>
+        <td>{{ d.facility.name }}</td>
+        <td>
+            <form method="post" class="d-inline">
+                {% csrf_token %}
+                <input type="hidden" name="delete_id" value="{{ d.id }}">
+                <button class="btn btn-sm btn-outline-danger" onclick="return confirm('Delete department?')">Delete</button>
+            </form>
+            <button class="btn btn-sm btn-outline-secondary" onclick="document.getElementById('edit-dept-{{ d.id }}').classList.toggle('d-none')">Edit</button>
+        </td>
+     </tr>
+     <tr id="edit-dept-{{ d.id }}" class="d-none">
+        <td colspan="3">
+            <form method="post" class="row g-2">
+                {% csrf_token %}
+                <input type="hidden" name="update_id" value="{{ d.id }}">
+                <div class="col-md-4">
+                    <select class="form-select" name="facility" required>
+                        {% for f in facilities %}
+                        <option value="{{ f.id }}" {% if f.id == d.facility.id %}selected{% endif %}>{{ f.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div class="col-md-4"><input class="form-control" name="name" value="{{ d.name }}" required></div>
+                <div class="col-md-2"><button class="btn btn-primary w-100">Save</button></div>
+            </form>
+        </td>
+     </tr>
+     {% empty %}
+     <tr><td colspan="3">No departments</td></tr>
+     {% endfor %}
+   </tbody>
+ </table>
+{% endblock %}
+

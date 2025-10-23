@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Patients{% endblock %}
+{% block content %}
+
+<br/><br/><br/><br/>
+<h2>Patients</h2>
+<table class="table">
+    <thead><tr><th>Name</th><th>Actions</th></tr></thead>
+    <tbody>
+        {% for p in patients %}
+        <tr>
+            <td>{{ p.user.get_full_name|default:p.user.username }}</td>
+
+            <td><a class="btn btn-sm btn-primary" href="/doctor/patients/{{ p.id }}/">View</a></td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="3">No patients yet.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}All Appointments{% endblock %}
+{% block content %}
+<br/><br/><br/><br/>
+<h2>All Appointments</h2>
+<table class="table">
+  <thead>
+    <tr><th>Date/Time</th><th>Patient</th><th>Doctor</th><th>Reason</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a.scheduled_for }}</td>
+      <td>{{ a.patient.user.get_full_name|default:a.patient.user.username }}</td>
+      <td>{{ a.doctor.user.get_full_name|default:a.doctor.user.username }}</td>
+      <td>{{ a.reason }}</td>
+      <td>
+        {% if a.cancelled %}Cancelled{% elif a.completed %}Completed{% elif a.accepted %}Accepted{% else %}Scheduled{% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr><td colspan="5">No appointments.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}
+

@@ -1,0 +1,256 @@
+{% extends 'base.html' %}
+{% block title %}Patient Dashboard - E-Hospitality{% endblock %}
+{% block content %}
+{% load static %}
+
+<!-- Hero Section -->
+<section class="home-slider owl-carousel">
+    <div class="slider-item" style="background-image: url('{% static 'images/bg_1.jpg' %}');">
+        <div class="overlay"></div>
+        <div class="container">
+          <div class="row slider-text align-items-center" data-scrollax-parent="true">
+            <div class="col-md-6 col-sm-12 ftco-animate" data-scrollax=" properties: { translateY: '70%' }">
+                    <h1 class="mb-4" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Welcome to Your Health Dashboard</h1>
+                    <p class="mb-4" data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">Manage your appointments, view medical records, and stay connected with your healthcare team.</p>
+                    <p data-scrollax="properties: { translateY: '30%', opacity: 1.6 }">
+                        <a href="/patient/book/" class="btn btn-primary px-4 py-3">Book New Appointment</a>
+                        <a href="/patient/appointments/" class="btn btn-outline-light px-4 py-3 ml-2">View Appointments</a>
+                    </p>
+                </div>
+          </div>
+        </div>
+      </div>
+</section>
+
+<!-- Quick Actions -->
+<section class="ftco-section bg-light">
+    <div class="container">
+        <div class="row justify-content-center mb-5 pb-5">
+            <div class="col-md-7 text-center heading-section ftco-animate">
+                <h2 class="mb-3">Quick Actions</h2>
+                <p>Access your most important healthcare features with one click.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-calendar-plus fa-3x text-primary"></i>
+                        </div>
+                        <h5 class="card-title">Book Appointment</h5>
+                        <p class="card-text">Schedule a new appointment with your preferred doctor.</p>
+                        <a href="/patient/book/" class="btn btn-primary btn-block">Book Now</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-calendar-check fa-3x text-success"></i>
+                        </div>
+                        <h5 class="card-title">My Appointments</h5>
+                        <p class="card-text">View and manage your upcoming and past appointments.</p>
+                        <a href="/patient/appointments/" class="btn btn-success btn-block">View All</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-file-medical fa-3x text-info"></i>
+                        </div>
+                        <h5 class="card-title">Medical Records</h5>
+                        <p class="card-text">Access your complete medical history and records.</p>
+                        <a href="/patient/records/" class="btn btn-info btn-block">View Records</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-credit-card fa-3x text-warning"></i>
+                        </div>
+                        <h5 class="card-title">Billing & Payments</h5>
+                        <p class="card-text">View invoices and manage your healthcare payments.</p>
+                        <a href="/patient/billing/" class="btn btn-warning btn-block">View Billing</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-book fa-3x text-secondary"></i>
+                        </div>
+                        <h5 class="card-title">Health Resources</h5>
+                        <p class="card-text">Access educational materials and health information.</p>
+                        <a href="/patient/resources/" class="btn btn-secondary btn-block">View Resources</a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    <div class="card-body text-center p-4">
+                        <div class="mb-3">
+                            <i class="fas fa-user-md fa-3x text-danger"></i>
+                        </div>
+                        <h5 class="card-title">Find Doctors</h5>
+                        <p class="card-text">Browse our team of experienced healthcare professionals.</p>
+                        <a href="/doctor/all/" class="btn btn-danger btn-block">Browse Doctors</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Recent Activity -->
+<section class="ftco-section">
+    <div class="container">
+        <div class="row justify-content-center mb-5 pb-5">
+            <div class="col-md-7 text-center heading-section ftco-animate">
+                <h2 class="mb-3">Recent Activity</h2>
+                <p>Stay updated with your latest healthcare activities.</p>
+            </div>
+        </div>
+        
+        <div class="row">
+            <div class="col-md-8 mx-auto">
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="fas fa-history"></i> Activity Timeline</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-primary"></div>
+                                <div class="timeline-content">
+                                    <h6>Welcome to E-Hospitality!</h6>
+                                    <p class="text-muted">Your account has been created successfully.</p>
+                                    <small class="text-muted">Just now</small>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-success"></div>
+                                <div class="timeline-content">
+                                    <h6>Profile Setup Complete</h6>
+                                    <p class="text-muted">Your patient profile has been configured.</p>
+                                    <small class="text-muted">Just now</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Emergency Contact -->
+<section class="ftco-section bg-danger text-white">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-8 mx-auto text-center">
+                <h3><i class="fas fa-phone-alt"></i> Emergency Contact</h3>
+                <p class="mb-4">For medical emergencies, please call our 24/7 emergency line</p>
+                <a href="tel:+15551234567" class="btn btn-light btn-lg">
+                    <i class="fas fa-phone"></i> Call Emergency: +1 (555) 123-4567
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    .timeline {
+        position: relative;
+        padding-left: 30px;
+    }
+    
+    .timeline-item {
+        position: relative;
+        margin-bottom: 30px;
+    }
+    
+    .timeline-marker {
+        position: absolute;
+        left: -35px;
+        top: 5px;
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+    }
+    
+    .timeline-content {
+        background: #f8f9fa;
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 3px solid #007bff;
+    }
+    
+    .card {
+        transition: all 0.3s ease;
+    }
+    
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.15) !important;
+    }
+    
+    .btn-block {
+        width: 100%;
+    }
+</style>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    $(document).ready(function() {
+        // Animate stats cards on load
+        $('.stats-card').each(function(index) {
+            $(this).css('animation-delay', (index * 0.1) + 's');
+            $(this).addClass('fade-in');
+        });
+        
+        // Animate cards on scroll
+        $(window).scroll(function() {
+            $('.card').each(function() {
+                var elementTop = $(this).offset().top;
+                var elementBottom = elementTop + $(this).outerHeight();
+                var viewportTop = $(window).scrollTop();
+                var viewportBottom = viewportTop + $(window).height();
+                
+                if (elementBottom > viewportTop && elementTop < viewportBottom) {
+                    $(this).addClass('fade-in');
+                }
+            });
+        });
+        
+        // Refresh patient stats
+        function refreshPatientStats() {
+            // This would typically make an AJAX call to get updated stats
+            console.log('Refreshing patient stats...');
+        }
+        
+        // Set up auto-refresh
+        setInterval(refreshPatientStats, 30000);
+        
+        // Override global refresh function
+        window.refreshNotifications = refreshPatientStats;
+    });
+</script>
+{% endblock %}
+

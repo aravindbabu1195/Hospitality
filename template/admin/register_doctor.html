@@ -1,0 +1,371 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Doctor Registration - E-Hospitality{% endblock %}
+
+{% block content %}
+<!-- Registration Form -->
+<section class="ftco-section fade-in">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-10">
+                <div class="card shadow-lg border-0 registration-card">
+                    <div class="card-header bg-primary text-white">
+                        <h4 class="mb-0"><i class="fas fa-user-md"></i> Doctor Registration</h4>
+                    </div>
+                    <div class="card-body p-4">
+                        <div class="row">
+                            <div class="col-md-5 mb-4 mb-md-0">
+                                <div class="registration-image-container">
+                                    <img src="{% static 'images/doctor-registration.svg' %}" alt="Doctor Registration" class="img-fluid registration-image" onerror="this.src='https://via.placeholder.com/400x500?text=E-Hospitality'">
+                                </div>
+                            </div>
+                            <div class="col-md-7">
+                                <form method="post" enctype="multipart/form-data" class="registration-form">
+                                    {% csrf_token %}
+                                    
+                                    <!-- Account Information -->
+                                    <div class="account-info slide-in-right">
+                                        <h5 class="text-primary mb-3"><i class="fas fa-user"></i> Account Information</h5>
+                                        
+                                        <div class="form-group fade-in-up" style="animation-delay: 100ms">
+                                            <label for="{{ form.username.id_for_label }}" class="form-label">Username *</label>
+                                            {{ form.username }}
+                                            {% if form.username.errors %}
+                                                <div class="text-danger">{{ form.username.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="form-group fade-in-up" style="animation-delay: 200ms">
+                                            <label for="{{ form.email.id_for_label }}" class="form-label">Email *</label>
+                                            {{ form.email }}
+                                            {% if form.email.errors %}
+                                                <div class="text-danger">{{ form.email.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="form-group fade-in-up" style="animation-delay: 300ms">
+                                            <label for="{{ form.password1.id_for_label }}" class="form-label">Password *</label>
+                                            {{ form.password1 }}
+                                            {% if form.password1.errors %}
+                                                <div class="text-danger">{{ form.password1.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="form-group fade-in-up" style="animation-delay: 400ms">
+                                            <label for="{{ form.password2.id_for_label }}" class="form-label">Confirm Password *</label>
+                                            {{ form.password2 }}
+                                            {% if form.password2.errors %}
+                                                <div class="text-danger">{{ form.password2.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Professional Information -->
+                                    <div class="professional-info slide-in-right" style="animation-delay: 300ms">
+                                        <h5 class="text-primary mb-3 mt-4"><i class="fas fa-stethoscope"></i> Professional Information</h5>
+                                        
+                                        <div class="form-group fade-in-up" style="animation-delay: 500ms">
+                                            <label for="{{ extra.specialization.id_for_label }}" class="form-label">Specialization *</label>
+                                            {{ extra.specialization }}
+                                            {% if extra.specialization.errors %}
+                                                <div class="text-danger">{{ extra.specialization.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="form-group fade-in-up" style="animation-delay: 600ms">
+                                            <label for="{{ extra.bio.id_for_label }}" class="form-label">Professional Biography</label>
+                                            {{ extra.bio }}
+                                            <small class="form-text text-muted">{{ extra.bio.help_text }}</small>
+                                            {% if extra.bio.errors %}
+                                                <div class="text-danger">{{ extra.bio.errors }}</div>
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group fade-in-up" style="animation-delay: 700ms">
+                                                    <label for="{{ extra.room.id_for_label }}" class="form-label">Room Number</label>
+                                                    {{ extra.room }}
+                                                    {% if extra.room.errors %}
+                                                        <div class="text-danger">{{ extra.room.errors }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group fade-in-up" style="animation-delay: 700ms">
+                                                    <label for="{{ extra.facility.id_for_label }}" class="form-label">Facility</label>
+                                                    {{ extra.facility }}
+                                                    {% if extra.facility.errors %}
+                                                        <div class="text-danger">{{ extra.facility.errors }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="row">
+                                            <div class="col-md-6">
+                                                <div class="form-group fade-in-up" style="animation-delay: 800ms">
+                                                    <label for="{{ extra.department.id_for_label }}" class="form-label">Department</label>
+                                                    {{ extra.department }}
+                                                    {% if extra.department.errors %}
+                                                        <div class="text-danger">{{ extra.department.errors }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <div class="form-group fade-in-up" style="animation-delay: 800ms">
+                                                    <label for="{{ extra.profile_image.id_for_label }}" class="form-label">Profile Photo</label>
+                                                    {{ extra.profile_image }}
+                                                    <small class="form-text text-muted">{{ extra.profile_image.help_text }}</small>
+                                                    {% if extra.profile_image.errors %}
+                                                        <div class="text-danger">{{ extra.profile_image.errors }}</div>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Submit Button -->
+                                    <div class="form-group mt-4 text-center slide-in-bottom">
+                                        <button type="submit" class="btn btn-primary btn-lg px-5 pulse-on-hover">
+                                            <i class="fas fa-user-plus"></i> Register as Doctor
+                                        </button>
+                                        <a href="{% url 'accounts:home' %}" class="btn btn-outline-secondary btn-lg px-4 ml-2">
+                                            <i class="fas fa-arrow-left"></i> Back to Home
+                                        </a>
+                                    </div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_css %}
+<style>
+    /* Form Styling */
+    .form-group {
+        margin-bottom: 1.5rem;
+    }
+    
+    .form-control {
+        border-radius: 8px;
+        border: 2px solid #e9ecef;
+        padding: 12px 15px;
+        transition: all 0.3s ease;
+    }
+    
+    .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+    }
+    
+    .form-label {
+        font-weight: 600;
+        color: #495057;
+        margin-bottom: 8px;
+    }
+    
+    /* Card Styling */
+    .registration-card {
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+    }
+    
+    .registration-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-header {
+        border-radius: 15px 15px 0 0 !important;
+        padding: 1.25rem;
+        background: linear-gradient(45deg, #007bff, #00c6ff) !important;
+    }
+    
+    /* Button Styling */
+    .btn-lg {
+        border-radius: 50px;
+        padding: 12px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-primary {
+        background: linear-gradient(45deg, #007bff, #00c6ff);
+        border: none;
+    }
+    
+    .btn-primary:hover {
+        background: linear-gradient(45deg, #0062cc, #0097e6);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+    }
+    
+    .btn-outline-secondary {
+        border: 2px solid #6c757d;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-secondary:hover {
+        background-color: #6c757d;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    /* Image Container */
+    .registration-image-container {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 100%;
+    }
+    
+    .registration-image {
+        max-height: 400px;
+        object-fit: contain;
+    }
+    
+    /* Animations */
+    .fade-in {
+        opacity: 0;
+        animation: fadeIn 0.8s ease forwards;
+    }
+    
+    .fade-in-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: fadeInUp 0.6s ease forwards;
+    }
+    
+    .slide-in-right {
+        opacity: 0;
+        transform: translateX(-20px);
+        animation: slideInRight 0.6s ease forwards;
+    }
+    
+    .slide-in-bottom {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideInBottom 0.6s ease forwards;
+        animation-delay: 600ms;
+    }
+    
+    .pulse-on-hover:hover {
+        animation: pulse 1s infinite;
+    }
+    
+    @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+    
+    @keyframes fadeInUp {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes slideInRight {
+        from { 
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateX(0);
+        }
+    }
+    
+    @keyframes slideInBottom {
+        from { 
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to { 
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+</style>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Add 'form-control' class to all form inputs
+        document.querySelectorAll('input, select, textarea').forEach(function(element) {
+            element.classList.add('form-control');
+        });
+        
+        // Add password strength indicator
+        const passwordFields = document.querySelectorAll('input[type="password"]');
+        passwordFields.forEach(function(field) {
+            field.addEventListener('input', function() {
+                const value = field.value;
+                let strength = 0;
+                
+                if (value.length >= 8) strength += 1;
+                if (value.match(/[a-z]/) && value.match(/[A-Z]/)) strength += 1;
+                if (value.match(/\d/)) strength += 1;
+                if (value.match(/[^a-zA-Z\d]/)) strength += 1;
+                
+                const strengthBar = field.nextElementSibling;
+                if (!strengthBar || !strengthBar.classList.contains('password-strength')) {
+                    const bar = document.createElement('div');
+                    bar.className = 'password-strength progress mt-2';
+                    bar.style.height = '5px';
+                    bar.innerHTML = '<div class="progress-bar" role="progressbar" style="width: 0%"></div>';
+                    field.parentNode.insertBefore(bar, field.nextSibling);
+                    
+                    const strengthText = document.createElement('small');
+                    strengthText.className = 'password-strength-text text-muted mt-1';
+                    strengthText.textContent = 'Password strength: Weak';
+                    bar.parentNode.insertBefore(strengthText, bar.nextSibling);
+                }
+                
+                const progressBar = field.nextElementSibling.querySelector('.progress-bar');
+                const strengthText = field.nextElementSibling.nextElementSibling;
+                
+                if (value.length === 0) {
+                    progressBar.style.width = '0%';
+                    progressBar.className = 'progress-bar';
+                    strengthText.textContent = '';
+                } else {
+                    const percent = (strength / 4) * 100;
+                    progressBar.style.width = percent + '%';
+                    
+                    if (strength < 2) {
+                        progressBar.className = 'progress-bar bg-danger';
+                        strengthText.textContent = 'Password strength: Weak';
+                    } else if (strength < 3) {
+                        progressBar.className = 'progress-bar bg-warning';
+                        strengthText.textContent = 'Password strength: Medium';
+                    } else {
+                        progressBar.className = 'progress-bar bg-success';
+                        strengthText.textContent = 'Password strength: Strong';
+                    }
+                }
+            });
+        });
+    });
+</script>
+{% endblock %}
+

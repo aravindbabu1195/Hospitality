@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+{% block title %}Medical Records{% endblock %}
+{% block content %}
+<br/><br/><br/><br/>
+    <h2>Medical Records</h2>
+   
+    <table class="table">
+        <thead><tr><th>Date</th><th>Diagnosis</th><th>Allergies</th><th>Medications</th><th>Doctor</th></tr></thead>
+        <tbody>
+            {% for r in records %}
+            <tr>
+                <td>{{ r.created_at }}</td>
+                <td>{{ r.diagnosis }}</td>
+                <td>{{ r.allergies }}</td>
+                <td>{{ r.medications }}</td>
+                <td>{% if r.doctor %}Dr. {{ r.doctor.user.get_full_name|default:r.doctor.user.username }}{% else %}-{% endif %}</td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="5">No records yet.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
+
